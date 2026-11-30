@@ -11,6 +11,7 @@ public class Quizz {
 
     private List<Question> questions = new ArrayList<>();
     private int score;
+    private int indexCourant;
 
     public List<Question> getQuestions() {
         return questions;
