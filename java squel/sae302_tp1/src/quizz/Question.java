@@ -42,15 +42,22 @@ public class Question {
 
     /** Ajoute une réponse possible à cette question. */
     public void ajouterReponse(Reponse r) {
-        // TODO
+        reponses.add(r);
     }
 
     /**
      * Vérifie les réponses cochées par le joueur.
      * @return true si elles correspondent exactement aux bonnes réponses
      */
-    public boolean verifier(List<Reponse> choix) {
-        // TODO
-        return false;
+    public boolean verifier(List<Reponse> choix) {    
+        if (!reponses.containsAll(choix)) {
+            return false;                  // une réponse cochée n'appartient pas à cette question
+        }
+        for (Reponse r : reponses) {
+            boolean coche = choix.contains(r);
+            if (coche != r.isValide()) {
+                return false;              // bonne réponse oubliée, ou mauvaise réponse cochée
+            }
+        }
+        return true;
     }
-}
