@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml" fx:controller="quizz.QuizController">
+  <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+  <Label fx:id="lblProgression"/>
+  <Label fx:id="lblEnonce" wrapText="true" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+  <VBox fx:id="boiteReponses" spacing="8"/>
+  <Label fx:id="lblResultat" wrapText="true"/>
+  <Button fx:id="btnValider" text="Valider" onAction="#onValider"/>
+</VBox>
