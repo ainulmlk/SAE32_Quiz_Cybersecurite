@@ -19,9 +19,9 @@ Le site n'a besoin que de lire (SELECT). Le programme Java, qui crée, modifie e
 
 ## 3. Site
 ```bash
-sudo cp -r index.html quiz.html resultat.html style.css data.js api includes export /var/www/html/
+sudo cp -r index.php quiz.php resultat.php style.css includes export /var/www/html/
 ```
-Puis modifier le mot de passe dans `/var/www/html/includes/db.php` (constante `DB_PASS`).
+Puis modifier le mot de passe dans `/var/www/html/includes/db.php` (variables `$user` et `$mdp`).
 Le site doit être à la racine du serveur pour que le JSON soit à `http://IP/export`.
 
 ## 4. Vérifier

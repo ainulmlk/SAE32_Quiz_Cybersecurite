@@ -1,6 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&family=Caveat:wght@600&display=swap");
 
-/* ---------- Tokens : papier crème, encre, bleu cobalt, stylo rouge ---------- */
 :root{
   --bg:#F3EBDC; --paper:#FBF6EA; --ink:#2A251E; --muted:#6B6254; --edge:#CBBDA0;
   --accent:#2B3FA0; --accent-ink:#FBF6EA; --ok:#2F7A4B; --ko:#B83A2E; --pen:#C2352B; --mark:#FBE9A6;
@@ -141,3 +140,10 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
 
 @media (max-width:34rem){main{margin-left:0}.opt .tag{display:none}.answers .tag{white-space:normal;text-align:right}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.grade path{stroke-dashoffset:0}}
+
+/* ---------- Correction avec <details> ---------- */
+summary.q-head{list-style:none}
+summary.q-head::-webkit-details-marker{display:none}
+.q[open] .q-body{grid-template-rows:1fr}
+.q[open] .chev{transform:rotate(180deg)}
+form.actions{margin-top:1.75rem}

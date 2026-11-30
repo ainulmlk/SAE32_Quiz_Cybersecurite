@@ -1,23 +1,20 @@
 <?php
-// Seule chose à changer si l'équipe choisit une autre base (ex. SQLite : 'sqlite:/chemin/quiz.db').
-const DB_DSN  = 'mysql:host=localhost;dbname=quiz_db;charset=utf8mb4';
-const DB_USER = 'root';
-const DB_PASS = '';
+// Connexion à la base de données.
+// XAMPP : utilisateur "root" et mot de passe vide. Sur la VM : mettre l'utilisateur et le mot de passe créés.
+$host = 'localhost';
+$base = 'quiz_db';
+$user = 'root';
+$mdp  = '';
 
-function db(): PDO {
-    static $pdo = null;
-    if ($pdo === null) {
-        $pdo = new PDO(DB_DSN, DB_USER, DB_PASS, [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-        ]);
-    }
-    return $pdo;
+try {
+    $pdo = new PDO("mysql:host=$host;dbname=$base;charset=utf8mb4", $user, $mdp);
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);        // afficher les erreurs SQL
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);   // résultats sous forme de tableau
+} catch (PDOException $e) {
+    die("Connexion à la base impossible : " . $e->getMessage());
 }
 
-function json_out($data, int $code = 200): void {
-    http_response_code($code);
-    header('Content-Type: application/json; charset=utf-8');
-    echo json_encode($data, JSON_UNESCAPED_UNICODE);
-    exit;
+// Protège un texte venant de la base avant de l'afficher dans la page (évite d'injecter du HTML)
+function h($texte) {
+    return htmlspecialchars($texte);
 }
